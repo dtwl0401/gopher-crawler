@@ -1,0 +1,81 @@
+Gopher Directories:
+	 Sent '/' to gopher.floodgap.com at port 70
+	 Sent '/acme' to comp3310.ddns.net at port 70
+	 Sent '/maze/17' to comp3310.ddns.net at port 70
+	 Sent '/misc' to comp3310.ddns.net at port 70
+	 Sent '/' to comp3310.ddns.net at port 71
+	 Sent '/acme/products' to comp3310.ddns.net at port 70
+	 Sent '/maze/18' to comp3310.ddns.net at port 70
+	 Sent '/' to comp3310.ddns.net at port 70
+	 Sent '/misc/empty' to comp3310.ddns.net at port 70
+	 Sent '/misc/nesta' to comp3310.ddns.net at port 70
+	 Sent '/misc/nonexistent' to comp3310.ddns.net at port 70
+	 Sent '/' to comp3310.ddns.net at port 72
+	 Sent '/' to comp3310.ddns.net at port 73
+	 Sent '/' to comp3310.ddns.net at port 74
+	 Sent '/misc/more' to comp3310.ddns.net at port 70
+	 Sent '/acme/products/traps' to comp3310.ddns.net at port 70
+	 Sent '/maze/19' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestb' to comp3310.ddns.net at port 70
+	 Sent '/misc/malformed1' to comp3310.ddns.net at port 70
+	 Sent '/maze/20' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestc' to comp3310.ddns.net at port 70
+	 Sent '/maze/21' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestd' to comp3310.ddns.net at port 70
+	 Sent '/maze/22' to comp3310.ddns.net at port 70
+	 Sent '/misc/neste' to comp3310.ddns.net at port 70
+	 Sent '/maze/23' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestf' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestg' to comp3310.ddns.net at port 70
+	 Sent '/misc/nesth' to comp3310.ddns.net at port 70
+	 Sent '/misc/nesti' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestj' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestk' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestl' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestm' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestn' to comp3310.ddns.net at port 70
+	 Sent '/misc/nesto' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestp' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestq' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestr' to comp3310.ddns.net at port 70
+	 Sent '/misc/nests' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestt' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestu' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestv' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestw' to comp3310.ddns.net at port 70
+	 Sent '/misc/nestx' to comp3310.ddns.net at port 70
+	 Sent '/misc/nesty' to comp3310.ddns.net at port 70
+Text Paths:
+	/rfc1436.txt is at comp3310.ddns.net on port 70
+	/acme/about is at comp3310.ddns.net on port 70
+	/acme/contact is at comp3310.ddns.net on port 70
+	/misc/empty.txt is at comp3310.ddns.net on port 70
+	/misc/loooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong is at comp3310.ddns.net on port 70
+	/acme/products/anvils is at comp3310.ddns.net on port 70
+	/acme/products/pianos is at comp3310.ddns.net on port 70
+	/acme/products/paint is at comp3310.ddns.net on port 70
+	/misc/malformed2 is at comp3310.ddns.net on port 70
+	/misc/firehose is at comp3310.ddns.net on port 70
+	/misc/tarpit is at comp3310.ddns.net on port 70
+	/misc/godot is at comp3310.ddns.net on port 70
+	/maze/statuette is at comp3310.ddns.net on port 70
+	/maze/floppy is at comp3310.ddns.net on port 70
+	/misc/nestz is at comp3310.ddns.net on port 70
+Binary Paths:
+	/misc/binary is at comp3310.ddns.net on port 70
+	/misc/encabulator.jpeg is at comp3310.ddns.net on port 70
+PC-DOS Paths:
+External Server(s):
+	 Host at gopher.floodgap.com at port 70 is up!
+Errors returned:
+	(b'', b'invalid', b'0') returned a defined error with Error returned by server
+	('', 'comp3310.ddns.net', 72):Connection Refused at comp3310.ddns.net on port 72
+	('', 'comp3310.ddns.net', 73):Connection Timeout at comp3310.ddns.net on port 73
+	('', 'comp3310.ddns.net', 74):Connection Refused at comp3310.ddns.net on port 74
+	(b'1Some menu - but on what host???', b'/misc/malformed1/file', b''):malformed entry, wrong number of fields
+=======================================================================================================================================================
+Number of Gopher directories on server: 46
+Number of simple text files: 15
+Number of binary files: 2
+Smallest non-empty text file is: 3 bytes
+Smallest binary file is : 253 bytes
