@@ -1,3 +1,9 @@
+'''
+Run the script with either:
+1. python3 crawler.py
+2. python3 crawler.py <host> <port> <starting_path>
+'''
+
 # use: argv, stdout, __stdout__
 import sys
 # import socket library
@@ -50,7 +56,7 @@ ext_server = {}
 # queue for loop to know what to visit
 taskQueue = Queue(0)
 
-# Loop to handle 
+# Loop to handle queue's requests
 def parseResponse(sel, host, port):
     # create TCP socket which Gopher server uses
     sock = socket(AF_INET, SOCK_STREAM)
@@ -84,6 +90,10 @@ def parseResponse(sel, host, port):
         print(f'Connection Timeout at {host} on port {port}')
         return
     except OSError:
+        invalid[(sel, host, port)] = {
+            'message': f'OS Error at {host} on port {port}'
+        }
+        print(f'OS Error at {host} on port {port}')
         return
 
     # intro message
@@ -92,7 +102,7 @@ def parseResponse(sel, host, port):
     # read file as bytes
     in_file = sock.makefile("rb")
 
-    # DEBUG: try-except to handle EOF
+    # DEBUG: allow user to input selector
     # try:
     #     line = input()
     # except EOFError:
@@ -110,7 +120,7 @@ def parseResponse(sel, host, port):
     # size of the file/directory
     # print('Bytes received:', len(reply))
 
-    # DEBUG: print reply in string
+    # DEBUG: check responses from server
     # print("Received:\n" + reply.decode('utf-8'))
     # DEBUG: print reply in bytes
     # print(bytes(reply))
@@ -245,7 +255,7 @@ def menuReader(menu, host):
         
 '''
 serverStatus detects if the server is up or not by sending the selector to the server
-and checking if the 
+and checking if the server replies with anything non-Error
 '''
 def serverStatus(sel, host, port):
     # create TCP socket which Gopher server uses
@@ -312,7 +322,7 @@ files have numerous types based on RFC1436:
 '''
 def fileReader(data):
     # file type based on Gopher standards
-    type = data[0]
+    file_type = data[0]
     
     # file name
     fileName = data[1]
@@ -326,7 +336,7 @@ def fileReader(data):
     # key is the tuple (dataSelector, dataHost, dataPort)
     key = (fileSel, fileHost, filePort)
     tree[key] = {
-        'type': type,
+        'type': file_type,
         'name': fileName,
         'size': size,
         'error': message
@@ -382,6 +392,8 @@ def sizeQuery(selector, host, port):
         return (0, f'Connection Resetted at {host} on port {port}')
     except TimeoutError:
         return (0, f'Connection Timeout at {host} on port {port}')
+    except OSError:
+        return (0, f'OS Error at {host} on port {port}')
 
 '''
 errorReader will handle requests that returned type 3
@@ -405,25 +417,16 @@ genericReader will handle other types of responses of types:
 no need to visit, just keep track
 '''
 def genericReader(generic):
-    type, name, sel, host, port = generic[0], generic[1],generic[2], generic[3], generic[4]
+    generic_type, name, sel, host, port = generic[0], generic[1],generic[2], generic[3], generic[4]
     key = (sel, host, port)
     if not key in tree:
         tree[key] = {
-            "type": type,
+            "type": generic_type,
             "name": name
         }
 
 '''
-sendRequest formats and sends request to Gopher server
-'''
-def sendRequest(sock, request):
-    with sock.makefile("w") as sockFile:
-        sockFile.writelines([request])
-        sockFile.flush()
-        print('sent to server')
-
-'''
-analyseTree will work on the dictionary of known directories and files and 
+analyseResult will work on the dictionary of known directories and files and 
 return data on it
 '''
 def analyseResults():
@@ -467,16 +470,20 @@ def analyseResults():
             # size of smallest binary file
             # same as above
             size = value.get('size', 0)
-            if smallestBin is None or size < smallestBin:
+            if size > 0 and (smallestBin is None or size < smallestBin):
                 smallestBin = size
     
     # Type 5 based on RFC1436 is PC-DOS Binary File, probably counted
     pcBinCount = 0
+    smallestPCBin = None
     print('PC-DOS Paths:')
     for key, value in tree.items():
         if value.get('type') == b'5':
             print(f'\t{key[0].decode('utf-8')} is at {key[1].decode('utf-8')} on port {key[2]}')
             pcBinCount += 1
+            size = value.get('size', 0)
+            if size > 0 and (smallestPCBin is None or size < smallestPCBin):
+                smallestPCBin = size            
 
     # list external servers + 'up' status
     print('External Server(s):')
@@ -499,20 +506,24 @@ def analyseResults():
     # separate summary from paths printed
     print('=' * get_terminal_size().columns)
     print(f'Number of Gopher directories on server: {dirCount}')
-    print(f'Number of simple text files: {txtCount}')
-    print(f'Number of binary files: {binCount}')
-    print(f'Smallest non-empty text file is: {smallest_filled_txt} bytes')
-    print(f'Smallest binary file is : {smallestBin} bytes')
+    print(f'Number of simple Text files: {txtCount}')
+    print(f'Number of Binary files: {binCount}')
+    print(f'Number of PC-DOS Binary files: {pcBinCount}')
+    print(f'Smallest non-empty Text file is: {smallest_filled_txt} bytes')
+    print(f'Smallest Binary file is : {smallestBin} bytes')
+    print(f'Smallest PC-DOS Binary file is : {smallestPCBin} bytes')
     return
 
 # main to run loop
 if __name__ == "__main__":
     # start time
     start_time = datetime.now()
+
     # help menu
     if len(sys.argv) > 1 and (sys.argv[1] == '-h' or sys.argv[1] == '--h'):
         print(f'Usage: python3 {sys.argv[0]} <host> <port> <starting path>')
         exit()
+        
     # if a host is given
     host = sys.argv[1] if len(sys.argv) >= 2 else def_host
     # if a port is given
@@ -546,6 +557,7 @@ if __name__ == "__main__":
         sys.stdout = f
         analyseResults()
         sys.stdout = sys.__stdout__
+    
     # end time
     end_time = datetime.now()
     print(f'Time taken: {end_time - start_time}')
