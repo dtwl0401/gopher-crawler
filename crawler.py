@@ -507,6 +507,8 @@ def analyseResults():
 
 # main to run loop
 if __name__ == "__main__":
+    # start time
+    start_time = datetime.now()
     # help menu
     if len(sys.argv) > 1 and (sys.argv[1] == '-h' or sys.argv[1] == '--h'):
         print(f'Usage: python3 {sys.argv[0]} <host> <port> <starting path>')
@@ -544,3 +546,6 @@ if __name__ == "__main__":
         sys.stdout = f
         analyseResults()
         sys.stdout = sys.__stdout__
+    # end time
+    end_time = datetime.now()
+    print(f'Time taken: {end_time - start_time}')
