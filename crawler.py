@@ -10,18 +10,21 @@ from queue import Queue
 from shutil import get_terminal_size
 '''
 Pre-defined global variables if unchanged
-Can be changed when calling the function
+First 3 can be changed when calling the function
+Uses python 3.11
 '''
 # default host to connect to
 def_host = "comp3310.ddns.net"
 # default port to connect to
 def_port = 70
-# default timeout at 3 seconds, also prevents infinite loading
-def_timeout = 3
 # default starting path
 def_start = ''
+
+# default timeout at 3 seconds, also prevents infinite loading
+def_timeout = 3
 # default max file size accepted set at 1MB, prevents infinite input
 def_maxSize = 1024000
+
 # set of useful entries, including 'i' on top of standardised RFC1436
 type_field = b'0123456789+gITi'
 # types defined as files
@@ -541,12 +544,3 @@ if __name__ == "__main__":
         sys.stdout = f
         analyseResults()
         sys.stdout = sys.__stdout__
-
-'''
-NOTE:
-'''
-# choose tuple as keys for immutability property
-# selector+host+port as unique ID, 
-#   same selector may exists on different host and ports
-# queue to go through elements nicely, thread-safe as well
-# dictionaries prevent duplicates as well
