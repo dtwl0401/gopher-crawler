@@ -20,7 +20,7 @@ First 3 can be changed when calling the function
 Uses python 3.11
 '''
 # default host to connect to
-def_host = "comp3310.ddns.net"
+def_host = "gopher.floodgap.com"
 # default port to connect to
 def_port = 70
 # default starting path
